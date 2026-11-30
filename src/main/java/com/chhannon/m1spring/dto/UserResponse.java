@@ -1,5 +1,6 @@
 package com.chhannon.m1spring.dto;
 
+import com.chhannon.m1spring.model.User;
 import jdk.jshell.Snippet;
 import lombok.Builder;
 

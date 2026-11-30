@@ -16,15 +16,15 @@ public interface UserMapper {
 
     UserResponse mapUserToUserResponse(User user);
 
-    User mapUserCreateRequestToUser(UserCreateRequest userCreateRequest);
+    User mapUserCreateRequestToUser(
+            UserCreateRequest userCreateRequest
+    );
 
     @BeanMapping(
             nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
     )
-    void mapUserRequestToUser(
+    void mapUserUpdateRequestToUser(
             UserUpdateRequest userUpdateRequest,
             @MappingTarget User user
     );
-
-    void mapUserUpdateRequestToUser(UserUpdateRequest userUpdateRequest, User user);
 }
