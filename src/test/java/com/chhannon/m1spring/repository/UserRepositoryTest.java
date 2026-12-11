@@ -14,23 +14,27 @@ public class UserRepositoryTest {
     private UserRepository userRepository;
         @Test
                 void testFinByFullNameStartsWith(){
-            String search ="c";
+            String search ="F";
             List<User>users = userRepository.findByFullNameStartsWithIgnoreCase(search);
             users.forEach( user -> {
                 IO.println("Fond user: " + user.getFullName());
-                IO.println("................");
+                IO.println("----------------");
             });
 
-        }
-    @Test
-    void testFinByFullNameContains(){
-        String search ="r";
-        List<User> users = userRepository.findByFullNameStartsContainsIgnoreCase(search);
-        users.forEach( user -> {
-            IO.println("Fond user: " + user.getFullName());
-            IO.println("................");
-        });
 
     }
+    @Test
+    void testFinByFullNameContains(){
+        String search ="s";
+        List<User>users = userRepository.findByFullNameContainsIgnoreCase(search);
+        users.forEach( user -> {
+            IO.println("Fond user: " + user.getFullName());
+            IO.println("----------------");
+        });
+
+
+    }
+
+
 
 }
