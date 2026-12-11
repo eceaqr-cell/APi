@@ -16,6 +16,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -26,6 +28,10 @@ public class UserServiceImpI implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
+        // Validate username
+        if(userRepository.existsByUsername(userCreateRequest())){
+            throw new ResponseStatusException(HttpStatus.CREATED,"Username already exists");
+        }
         User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
@@ -33,6 +39,12 @@ public class UserServiceImpI implements UserService {
         log.info("After saving user: {}", savedUser.getId());
 
         return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+    private String userCreateRequest() {
+
+
+        return "";
     }
 
     @Override
@@ -59,16 +71,16 @@ public class UserServiceImpI implements UserService {
                         "User not found"
                 ));
         userRepository.delete(user);
-        log.info("After delete user: {}", id);
+//        log.info("After delete user: {}", id);
     }
 
-    @Override
-    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User not found"
-                ));
 
+    @Override
+
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
+
+
+        User user = null;
         userMapper.mapUserUpdateRequestToUser(userUpdateRequest, user);
         userRepository.save(user);
 
